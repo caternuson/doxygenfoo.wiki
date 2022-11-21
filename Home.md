@@ -1,19 +1,23 @@
-# Overview
-
-Process for generating better API documentation output from C++ code with doxygen markup.
+# Basic running
+To generate output:
 ```
-.cpp/h -> doxygen -> XML -> sphinx+breathe -> HTML
+doxygen
+```
+This will look for a configuration file named `Doxyfile`. To use a non-default configuration file, specify name:
+```
+doxygen FooConfig
 ```
 
-# Software
-  * [doxygen](https://doxygen.nl/)
-  * [sphinx](https://www.sphinx-doc.org/en/master/)
-  * [breathe](https://breathe.readthedocs.io/en/latest/) (a sphinx extension)
+# Doxyfile
 
-# doxygen Configuration
-  * `Doxyfile`
-  * `GENERATE_XML = YES`
+* `key = value` pairs
+* Can be any name. Just need to specify when running `doxygen`
+* Can generate one using `doxygen -g Doxyfile`
+* Possible to run with a blank file:
+```
+touch Doxyfile
+doxygen
+```
+* Will look for source files in current directory.
+* Default output includes HTML and latex
 
-# Sphinx Configuration
-  * `index.rst`
-  * add a breathe [directive](https://breathe.readthedocs.io/en/latest/directives.html)
